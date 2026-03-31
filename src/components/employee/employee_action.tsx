@@ -1,15 +1,45 @@
+ "use client"
 import { deleteEmployee } from "@/lib/actions/employee/delete_employee";
+import { useState } from "react";
 
-interface porps {
-    id: string;
-}
 
-export default function EmployeeActions( {id} : porps) {
+
+export default function EmployeeActions({ id }: { id: string }) {
+    const [open, setOpen] = useState(false);
     return (
-        <form action={deleteEmployee.bind(null, id)} >
-            <button className="text-red-500 hover:underline text-sm">
+        <>
+            <button
+                onClick={() => setOpen(true)}
+                className="text-red-500 text-sm"
+            >
                 Delete
             </button>
-        </form>
+
+            {open && (
+                <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50">
+                    <div className="bg-white rounded-2xl p-6 w-[90%] max-w-sm">
+                        <h2 className="text-lg font-semibold mb-3">Confirm Delete</h2>
+
+                        <p className="text-sm text-gray-500 mb-4">
+                            Are you sure you want to delete this employee?
+                        </p>
+
+                       <div className="flex justify-end gap-6">
+                         <button
+                            onClick={() => setOpen(false)}
+                            className="px-3 py-1 border rounded-lg"
+                        >
+                            cancle
+                        </button>
+                        <form action={deleteEmployee.bind(null, id)}>
+                            <button className="px-3 py-1 bg-red-500 text-whtie rounded-lg">
+                                Delete
+                            </button>
+                        </form>
+                       </div>
+                    </div>
+                </div>
+            )}
+        </>
     );
 }

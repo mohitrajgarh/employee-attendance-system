@@ -34,10 +34,18 @@ export default function EmployeeFormModel() {
                             <input name="phone" placeholder="phone"
                                 className="w-full p-2 border rounded-lg"
                             />
-                            <input type="date" placeholder="date of birth"
+                            <input
+                                name="dob"
+                                type="date" 
+                                required
+                                placeholder="date of birth"
                                 className="w-full p-2 border rounded-lg"
                             />
-                            <input type="date" placeholder="Joiningdate"
+                            <input
+                                name="joiningDate"
+                                type="date"
+                                required
+                                placeholder="Joiningdate"
                                 className="w-full p-2 border rounded-lg"
                             />
                             <select name="role" className="w-full p-2 border rounded-lg">
@@ -49,19 +57,19 @@ export default function EmployeeFormModel() {
                             </select>
 
                             <div className="flex justify-end gap-2 pt-2">
-                                 <button 
-                                  type="button"
-                                  onClick={() => setopen(false)}
-                                  className="px-4 py-2 border rounded-xl"
-                                 >
+                                <button
+                                    type="button"
+                                    onClick={() => setopen(false)}
+                                    className="px-4 py-2 border rounded-xl"
+                                >
                                     cancle
-                                 </button>
-                                 <button
-                                  type="submit"
-                                  className="bg-[#3ABBF9] text-white px-4 py-2 rounded-xl"
-                                 >
+                                </button>
+                                <button
+                                    type="submit"
+                                    className="bg-[#3ABBF9] text-white px-4 py-2 rounded-xl"
+                                >
                                     Save
-                                 </button>
+                                </button>
                             </div>
 
                         </form>

@@ -8,7 +8,7 @@ export default function Page() {
 
             <div className="flex justify-between items-center">
                 <h1 className="text-2xl font-semibold text-[#383838]">
-                    Employees
+                    Employees Data
                 </h1>
 
                 <EmployeeFormModel />

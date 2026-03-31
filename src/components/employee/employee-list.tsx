@@ -12,9 +12,11 @@ export default async function EmployeeList() {
 
                 <thead>
                     <tr className="text-left text-gray-500">
+                        <th>ID</th>
                         <th>Name</th>
                         <th>Email</th>
                         <th>Role</th>
+                        <th>DOB</th>
                         <th>Joining</th>
                         <th>Actions</th>
                     </tr>
