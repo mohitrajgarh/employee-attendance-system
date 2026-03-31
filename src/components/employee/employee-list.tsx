@@ -1,10 +1,10 @@
-import { getEmployees } from "@/lib/actions/employee/get_employee"
-import { Employee } from "@/lib/types/employee"
+
+import { getEmployees } from "@/lib/actions/employee/get_employee";
 import EmployeeRow from "./employee_row";
 
 
 export default async function EmployeeList() {
-    const employees: Employee[] = await getEmployees();
+   const employee = await getEmployees();
 
     return (
         <div className="bg-white rounded-2xl shadow-sm p-4 overflow-x-auto">
@@ -23,7 +23,7 @@ export default async function EmployeeList() {
 
                 </thead>
                 <tbody>
-                    {employees.map((emp) => (
+                    {employee.map((emp) => (
                         <EmployeeRow key={emp.id} emp={emp} />
                     ))}
                 </tbody>

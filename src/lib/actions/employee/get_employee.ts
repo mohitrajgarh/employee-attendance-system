@@ -2,10 +2,23 @@
 
 import { db } from "@/db";
 import { employees } from "@/db/schema";
-import { Employee } from "@/lib/types/employee";
+import { InferSelectModel } from "drizzle-orm";
 
-export async function getEmployees(): Promise<Employee[]>{
-  const data = await db.select().from(employees);
-   return data as Employee[];
+type Employee = InferSelectModel<typeof employees>;
 
+export async function getEmployees(): Promise<Employee[]> {
+    try {
+        const data = await db.select().from(employees);
+
+        if (!data) {
+            return [];
+        }
+
+        return data;
+
+    } catch (error) {
+        console.error("Get Employees Error:", error);
+
+        return [];
+    }
 }

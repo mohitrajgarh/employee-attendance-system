@@ -1,3 +1,4 @@
+import { Role } from "@/lib/types/employee";
 import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 
@@ -8,7 +9,7 @@ export const employees = pgTable( "employees", {
     phone: text("phone"),
     dob: text("dob"),
     joiningDate: text("joining_date"),
-    role: text("role"),
+    role: text("role").$type<Role>(),
     createdAt: timestamp("created_at").defaultNow(),
 
 });

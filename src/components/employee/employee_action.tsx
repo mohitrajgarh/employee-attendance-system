@@ -6,6 +6,15 @@ import { useState } from "react";
 
 export default function EmployeeActions({ id }: { id: string }) {
     const [open, setOpen] = useState(false);
+    
+    async function handleDelete() {
+    const res = await deleteEmployee(id);
+
+    if (!res.success) {
+      alert(res.message);
+      return;
+    }
+  }
     return (
         <>
             <button
@@ -31,11 +40,12 @@ export default function EmployeeActions({ id }: { id: string }) {
                         >
                             cancle
                         </button>
-                        <form action={deleteEmployee.bind(null, id)}>
-                            <button className="px-3 py-1 bg-red-500 text-whtie rounded-lg">
-                                Delete
-                            </button>
-                        </form>
+                        <button
+                        onClick={handleDelete}
+                        className="px-3 py-1 bg-red-500 text-white rounded-lg"
+                        >
+                           Confirm Delete
+                        </button>
                        </div>
                     </div>
                 </div>
