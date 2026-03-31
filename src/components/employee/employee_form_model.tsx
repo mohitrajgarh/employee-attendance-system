@@ -14,125 +14,141 @@ export default function EmployeeFormModel() {
         const dob = formData.get("dob") as string;
         const joiningDate = formData.get("joiningDate") as string;
 
-        const newErros: { [key: string]: string } = {};
+        const newErrors: { [key: string]: string } = {};
 
         if (!name || name.trim().length < 2) {
-            newErros.name = "Name must be at least 2 characters";
-            } else if (!/^[A-Za-z\s]+$/.test(name)) {
-            newErros.name = "Name can only contain letters";
-            }
+            newErrors.name = "Name must be at least 2 characters";
+        } else if (!/^[A-Za-z\s]+$/.test(name)) {
+            newErrors.name = "Name can only contain letters";
+        }
 
         if (email && !/^\S+@\S+\.\S+$/.test(email)) {
-            newErros.email = "Invalid email";
+            newErrors.email = "Invalid email";
         }
         if (phone && !/^[0-9]{10}$/.test(phone)) {
-            newErros.phone = "Phone must be 10 digits";
+            newErrors.phone = "Phone must be 10 digits";
         }
 
         if (!dob) {
-            newErros.dob = "DOB is required";
+            newErrors.dob = "DOB is required";
         }
         if (!joiningDate) {
-            newErros.joiningDate = "Joining date is required";
+            newErrors.joiningDate = "Joining date is required";
         }
 
-        if (Object.keys(newErros).length > 0) {
-            setErrors(newErros)
+        if (Object.keys(newErrors).length > 0) {
+            setErrors(newErrors)
             return;
         }
 
         setErrors({});
-        await addEmployee(formData);
-        setopen(false)
+
+        const res = await addEmployee(formData);
+
+        if (!res.success) {
+            alert(res.message);
+            return;
+        }
+
+        setopen(false);
+
 
     }
     return (
-    <>
-      <button
-        onClick={() => setopen(true)}
-        className="bg-[#3ABBF9] text-white px-4 py-2 rounded-xl"
-      >
-        + Add Employee
-      </button>
+        <>
+            <button
+                onClick={() => setopen(true)}
+                className="bg-[#3ABBF9] text-white px-4 py-2 rounded-xl"
+            >
+                + Add Employee
+            </button>
 
-      {open && (
-        <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50">
+            {open && (
+                <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50">
 
-          <div className="bg-white rounded-2xl p-6 w-full max-w-lg shadow-lg">
+                    <div className="bg-white rounded-2xl p-6 w-full max-w-lg shadow-lg">
 
-            <h2 className="text-lg font-semibold mb-4">
-              ADD Employee
-            </h2>
+                        <h2 className="text-lg font-semibold mb-4">
+                            ADD Employee
+                        </h2>
 
-            <form action={handleSubmit} className="space-y-3">
+                        <form
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                handleSubmit(new FormData(e.currentTarget));
+                            }}
 
-              {/* NAME */}
-              <div>
-                <input name="name" placeholder="Enter Employee Name"
-                  className="w-full p-2 border rounded-lg" />
-                {errors.name && <p className="text-red-500 text-xs">{errors.name}</p>}
-              </div>
+                            className="space-y-3">
 
-              {/* EMAIL */}
-              <div>
-                <input name="email" placeholder="Enter Email"
-                  className="w-full p-2 border rounded-lg" />
-                {errors.email && <p className="text-red-500 text-xs">{errors.email}</p>}
-              </div>
+                            {/* NAME */}
+                            <div>
+                                <input name="name" placeholder="Enter Employee Name"
+                                    className="w-full p-2 border rounded-lg" />
+                                {errors.name && <p className="text-red-500 text-xs">{errors.name}</p>}
+                            </div>
 
-              {/* PHONE */}
-              <div>
-                <input name="phone" placeholder="Phone"
-                  className="w-full p-2 border rounded-lg" />
-                {errors.phone && <p className="text-red-500 text-xs">{errors.phone}</p>}
-              </div>
+                            {/* EMAIL */}
+                            <div>
+                                <input name="email" placeholder="Enter Email"
+                                    className="w-full p-2 border rounded-lg" />
+                                {errors.email && <p className="text-red-500 text-xs">{errors.email}</p>}
+                            </div>
 
-              {/* DOB */}
-              <div>
-                <input name="dob" type="date"
-                  className="w-full p-2 border rounded-lg" />
-                {errors.dob && <p className="text-red-500 text-xs">{errors.dob}</p>}
-              </div>
+                            {/* PHONE */}
+                            <div>
+                                <input name="phone" placeholder="Phone"
+                                    className="w-full p-2 border rounded-lg" />
+                                {errors.phone && <p className="text-red-500 text-xs">{errors.phone}</p>}
+                            </div>
 
-              {/* JOINING */}
-              <div>
-                <input name="joiningDate" type="date"
-                  className="w-full p-2 border rounded-lg" />
-                {errors.joiningDate && <p className="text-red-500 text-xs">{errors.joiningDate}</p>}
-              </div>
+                            {/* DOB */}
+                            <div>
+                                <input name="dob" type="date"
+                                    className="w-full p-2 border rounded-lg" />
+                                {errors.dob && <p className="text-red-500 text-xs">{errors.dob}</p>}
+                            </div>
 
-              {/* ROLE */}
-              <select name="role" className="w-full p-2 border rounded-lg">
-                <option>INTERN</option>
-                <option>FRONTEND</option>
-                <option>BACKEND</option>
-                <option>FULLSTACK</option>
-                <option>DESIGNER</option>
-              </select>
+                            {/* JOINING */}
+                            <div>
+                                <input name="joiningDate" type="date"
+                                    className="w-full p-2 border rounded-lg" />
+                                {errors.joiningDate && <p className="text-red-500 text-xs">{errors.joiningDate}</p>}
+                            </div>
 
-              {/* ACTION */}
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setopen(false)}
-                  className="px-4 py-2 border rounded-xl"
-                >
-                  Cancel
-                </button>
+                            {/* ROLE */}
+                            <select name="role" className="w-full p-2 border rounded-lg">
+                                <option>INTERN</option>
+                                <option>FRONTEND DEVELOPER</option>
+                                <option>BACKEND DEVELOPER</option>
+                                <option>FULL-STACK DEVELOPER </option>
+                                <option>UI/UX DESIGNER</option>
+                                <option>GRAPHIC DESIGNER</option>
+                                <option>MARKETING</option>
+                            </select>
 
-                <button
-                  type="submit"
-                  className="bg-[#3ABBF9] text-white px-4 py-2 rounded-xl"
-                >
-                  Save
-                </button>
-              </div>
+                            {/* ACTION */}
+                            <div className="flex justify-end gap-2 pt-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setopen(false)}
+                                    className="px-4 py-2 border rounded-xl"
+                                >
+                                    Cancel
+                                </button>
 
-            </form>
+                                <button
+                                    type="submit"
+                                    className="bg-[#3ABBF9] text-white px-4 py-2 rounded-xl"
+                                >
+                                    Save
+                                </button>
+                            </div>
 
-          </div>
-        </div>
-      )}
-    </>
-  );
+                        </form>
+
+                    </div>
+                </div>
+            )}
+        </>
+    );
 }
